@@ -1,11 +1,11 @@
-# 🌤️ Weather App Almería
+# 🌤️ Weather App
 
 [English version](README.en.md)
 
 <div align="center">
   <img src="assets/imagenes/home19.jpg" alt="Weather App Interface" width="600" style="border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
   
-  **Una aplicación del tiempo moderna y responsive para Almería**
+  **Una aplicación del tiempo moderna y responsive para cualquier ciudad**
   
   [![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
   [![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -19,7 +19,7 @@
 
 ## 📋 Descripción
 
-**Weather App Almería** es una aplicación web moderna que proporciona información meteorológica detallada y sin publicidad. Desarrollada con Angular en el frontend y Node.js con Express en el backend, ofrece una experiencia de usuario fluida y responsive optimizada para dispositivos móviles.
+**Weather App** es una aplicación web moderna que proporciona información meteorológica detallada y sin publicidad. Desarrollada con Angular en el frontend y Node.js con Express en el backend, ofrece una experiencia de usuario fluida y responsive optimizada para dispositivos móviles.
 
 ### 🎯 Objetivos del Proyecto
 - ✨ **Sin publicidad**: Experiencia limpia y enfocada en el contenido
@@ -46,7 +46,7 @@
 - **Escalabilidad**: Preparado para crecer según las necesidades
 - **CORS**: Configurado para comunicación con el frontend
 
-El backend tiene una versión posterior con [Arquitectura Hexagonal](https://github.com/Yucsan/Hexagonal-n1), compatible con este mismo frontend.
+El backend tiene una versión posterior con [Arquitectura Hexagonal](https://github.com/Yucsan/weather-app-backend-hexagonal), compatible con este mismo frontend.
 
 ### 📊 Datos Meteorológicos
 - **Información detallada**: Temperatura, humedad, viento, presión
@@ -94,7 +94,7 @@ El backend tiene una versión posterior con [Arquitectura Hexagonal](https://git
 ## 📁 Estructura del Proyecto
 
 ```
-Angular_tiempo_Almeria/
+weather-app-angular/
 ├── 📁 frontend/                # Aplicación Angular
 │   ├── 📁 public/images/
 │   ├── 📁 src/app/
@@ -124,8 +124,8 @@ Angular_tiempo_Almeria/
 
 1. **Clonar el repositorio**
 ```bash
-git clone https://github.com/Yucsan/Angular_tiempo_Almeria.git
-cd Angular_tiempo_Almeria
+git clone https://github.com/Yucsan/weather-app-angular.git
+cd weather-app-angular
 ```
 
 2. **Configurar Backend**: crea `backend/.env` (no lo subas a Git) con tu clave
@@ -212,6 +212,6 @@ Si este proyecto te resultó útil, ¡dale una ⭐ en GitHub! Esto ayuda a otros
 <div align="center">
   <p><strong>Desarrollado con ❤️ en España</strong></p>
   <p>
-    <a href="#-weather-app-almería">⬆ Volver al inicio</a>
+    <a href="#️-weather-app">⬆ Volver al inicio</a>
   </p>
 </div>

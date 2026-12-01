@@ -1,11 +1,11 @@
-# 🌤️ Weather App Almería
+# 🌤️ Weather App
 
 [Versión en español](README.md)
 
 <div align="center">
   <img src="assets/imagenes/home19.jpg" alt="Weather App interface" width="600">
 
-  **A responsive weather app for Almería, Spain**
+  **A responsive weather app for any city**
 
   [![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
   [![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -17,7 +17,7 @@
 
 ## 📋 Description
 
-**Weather App Almería** is a web app that shows detailed, ad-free weather information. It has an Angular frontend and a Node.js and Express backend, and its design is optimised for mobile devices.
+**Weather App** is a web app that shows detailed, ad-free weather information. It has an Angular frontend and a Node.js and Express backend, and its design is optimised for mobile devices.
 
 ### 🎯 Goals
 - ✨ **Ad-free**: clean experience focused on content
@@ -25,7 +25,7 @@
 - 🌐 **Separate backend**: a small API reusable by other clients
 - 🎨 **UX/UI**: intuitive design
 
-A later version of the backend was [migrated to Hexagonal Architecture](https://github.com/Yucsan/Hexagonal-n1) and works with this same frontend.
+A later version of the backend was [migrated to Hexagonal Architecture](https://github.com/Yucsan/weather-app-backend-hexagonal) and works with this same frontend.
 
 ---
 
@@ -62,7 +62,7 @@ GET /api/saludo                       # Greeting
 ## 📁 Project structure
 
 ```
-Angular_tiempo_Almeria/
+weather-app-angular/
 ├── frontend/                # Angular app
 │   ├── public/images/
 │   ├── src/app/
@@ -91,8 +91,8 @@ Angular_tiempo_Almeria/
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/Yucsan/Angular_tiempo_Almeria.git
-cd Angular_tiempo_Almeria
+git clone https://github.com/Yucsan/weather-app-angular.git
+cd weather-app-angular
 ```
 
 2. **Configure the backend**: create `backend/.env` (do not commit it) with your key:
