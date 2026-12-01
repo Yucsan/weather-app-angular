@@ -225,22 +225,32 @@ export class WeatherComponent implements OnInit {
     return this.forecastData.dailySummary[this.selectedDay] || null;
   }
 
+  // Hora actual de la ciudad consultada, para leer con los métodos UTC de Date.
+  // El desfase se obtiene comparando la hora local del pronóstico con su timestamp.
+  private getCityNow(): Date {
+    const hour = this.forecastData?.hourlyForecast?.[0];
+    const offset = hour
+      ? Date.parse(hour.dateTime.replace(' ', 'T') + 'Z') - hour.timestamp * 1000
+      : -new Date().getTimezoneOffset() * 60000;
+    return new Date(Date.now() + offset);
+  }
+
   // NUEVO: Formatear fecha para mostrar
   formatDate(dateString: string): string {
-    const date = new Date(dateString);
-    const today = new Date();
-    const tomorrow = new Date(today);
-    tomorrow.setDate(today.getDate() + 1);
+    const cityNow = this.getCityNow();
+    const today = cityNow.toISOString().slice(0, 10);
+    const tomorrow = new Date(cityNow.getTime() + 86400000).toISOString().slice(0, 10);
 
-    if (date.toDateString() === today.toDateString()) {
+    if (dateString === today) {
       return 'Hoy';
-    } else if (date.toDateString() === tomorrow.toDateString()) {
+    } else if (dateString === tomorrow) {
       return 'Mañana';
     } else {
-      return date.toLocaleDateString('es-ES', { 
-        weekday: 'short', 
-        day: 'numeric', 
-        month: 'short' 
+      return new Date(dateString).toLocaleDateString('es-ES', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        timeZone: 'UTC'
       });
     }
   }
@@ -260,25 +270,9 @@ export class WeatherComponent implements OnInit {
     const selectedDay = this.getSelectedDayForecast();
     if (!selectedDay?.hourlyData) return [];
     
-    const now = new Date();
-    const today = now.toDateString();
-    const currentHour = now.getHours();
-    
-    // Si es el día de hoy (selectedDay === 0), filtrar horas pasadas
-    if (this.selectedDay === 0) {
-      const selectedDate = new Date(selectedDay.date);
-      
-      // Verificar si realmente es hoy
-      if (selectedDate.toDateString() === today) {
-        return selectedDay.hourlyData.filter(hour => {
-          const hourTime = parseInt(hour.dateTime.split(' ')[1].split(':')[0]);
-          return hourTime >= currentHour; // Solo mostrar hora actual y futuras
-        });
-      }
-    }
-    
-    // Para otros días, mostrar todas las 24 horas
-    return selectedDay.hourlyData;
+    // Ocultar las horas ya pasadas; se mantiene la hora en curso
+    const oneHourAgo = Date.now() / 1000 - 3600;
+    return selectedDay.hourlyData.filter(hour => hour.timestamp > oneHourAgo);
   }
 
   // NUEVO: Estadísticas rápidas del día
@@ -301,8 +295,7 @@ export class WeatherComponent implements OnInit {
 
   // NUEVO: Obtener hora actual formateada
   getCurrentHour(): string {
-    const now = new Date();
-    return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+    return this.getCityNow().toISOString().slice(11, 16);
   }
 
   // NUEVO: Obtener mensaje de carga apropiado

@@ -44,7 +44,7 @@ function formatWeatherData(data) {
 function formatHourlyForecastData(hour, date) {
   return {
     dateTime: `${date} ${hour.time.split(' ')[1]}`,
-    timestamp: new Date(`${date} ${hour.time.split(' ')[1]}`).getTime() / 1000,
+    timestamp: hour.time_epoch,
     temperature: Math.round(hour.temp_c),
     feelsLike: Math.round(hour.feelslike_c),
     tempMin: Math.round(hour.temp_c), // WeatherAPI no da min/max por hora, usamos temp actual
@@ -117,7 +117,7 @@ app.get('/api/test', (req, res) => {
 
 // Ruta para saludo
 app.get('/api/saludo', (req, res) => {
-  res.json({ mensaje: 'Hola! Bienvenido a la aplicación del clima de Almería 🌞' });
+  res.json({ mensaje: 'Hola! Bienvenido a la aplicación del clima 🌞' });
 });
 
 // Ruta para obtener pronóstico detallado de 5 días con datos por hora
