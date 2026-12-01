@@ -12,7 +12,7 @@
   [![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge)](https://expressjs.com/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   
-  [🚀 Demo en vivo](#) · [📖 Documentación](#características) · [🐛 Reportar Bug](#contribución) · [💡 Solicitar Feature](#contribución)
+  [📖 Documentación](#características) · [🐛 Reportar Bug](#contribución) · [💡 Solicitar Feature](#contribución)
 </div>
 
 ---
@@ -46,11 +46,13 @@
 - **Escalabilidad**: Preparado para crecer según las necesidades
 - **CORS**: Configurado para comunicación con el frontend
 
+El backend tiene una versión posterior con [Arquitectura Hexagonal](https://github.com/Yucsan/Hexagonal-n1), compatible con este mismo frontend.
+
 ### 📊 Datos Meteorológicos
 - **Información detallada**: Temperatura, humedad, viento, presión
 - **Pronóstico extendido**: Predicciones a varios días
-- **Ubicación específica**: Enfocado en Almería
-- **Actualizaciones en tiempo real**: Datos siempre actualizados
+- **Ubicación**: Búsqueda por ciudad o por tu ubicación
+- **Fuente**: Datos de [WeatherAPI.com](https://www.weatherapi.com/), consultados en cada búsqueda
 
 ---
 
@@ -94,20 +96,19 @@
 ```
 Angular_tiempo_Almeria/
 ├── 📁 frontend/                # Aplicación Angular
-│   ├── 📁 src/
-│   │   ├── 📁 app/
-│   │   ├── 📁 assets/
-│   │   │   └── 📁 imagenes/
-│   │   │       └── home19.jpg  # Interface principal
-│   │   └── 📁 environments/
+│   ├── 📁 public/images/
+│   ├── 📁 src/app/
+│   │   ├── 📁 header/
+│   │   ├── 📁 services/
+│   │   ├── 📁 sidebar/
+│   │   └── 📁 weather/
 │   ├── angular.json
 │   └── package.json
 ├── 📁 backend/                 # API Node.js + Express
-│   ├── 📁 routes/
-│   ├── 📁 controllers/
-│   ├── 📁 middlewares/
 │   ├── server.js
 │   └── package.json
+├── 📁 assets/imagenes/         # Imágenes del README
+│   └── home19.jpg
 └── README.md
 ```
 
@@ -116,11 +117,8 @@ Angular_tiempo_Almeria/
 ## ⚡ Inicio Rápido
 
 ### Prerrequisitos
-```bash
-Node.js >= 14.x
-NPM >= 6.x
-Angular CLI >= 12.x
-```
+- Una versión de Node.js compatible con Angular 20, con npm
+- Una clave de WeatherAPI.com
 
 ### 🔧 Instalación
 
@@ -130,7 +128,10 @@ git clone https://github.com/Yucsan/Angular_tiempo_Almeria.git
 cd Angular_tiempo_Almeria
 ```
 
-2. **Configurar Backend**
+2. **Configurar Backend**: crea `backend/.env` (no lo subas a Git) con tu clave
+```
+WEATHERAPI_KEY=TU_CLAVE
+```
 ```bash
 cd backend
 npm install
@@ -138,11 +139,11 @@ npm start
 # Servidor corriendo en http://localhost:3000
 ```
 
-3. **Configurar Frontend**
+3. **Configurar Frontend**, en otra terminal desde la raíz del proyecto
 ```bash
 cd frontend
 npm install
-ng serve
+npx ng serve
 # Aplicación disponible en http://localhost:4200
 ```
 
@@ -165,10 +166,8 @@ ng serve
 
 ### 🎯 Próximas Features
 - [ ] **PWA**: Convertir en Progressive Web App
-- [ ] **Geolocalización**: Detección automática de ubicación
 - [ ] **Notificaciones**: Alertas meteorológicas
 - [ ] **Temas**: Modo oscuro/claro
-- [ ] **Múltiples ciudades**: Soporte para más ubicaciones
 - [ ] **Gráficos**: Visualizaciones de datos meteorológicos
 - [ ] **Caché**: Sistema de caché para mejor rendimiento
 
@@ -201,12 +200,6 @@ ng serve
 - GitHub: [@Yucsan](https://github.com/Yucsan)
 - Proyecto desarrollado como parte de mi portfolio profesional
 - Enfocado en crear microproyectos atractivos con tecnologías modernas
-
----
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
 
 ---
 

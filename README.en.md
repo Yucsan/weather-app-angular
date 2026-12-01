@@ -25,7 +25,7 @@
 - 🌐 **Separate backend**: a small API reusable by other clients
 - 🎨 **UX/UI**: intuitive design
 
-A later version of the backend was [migrated to Hexagonal Architecture](https://github.com/Yucsan/Hexagonal-n1).
+A later version of the backend was [migrated to Hexagonal Architecture](https://github.com/Yucsan/Hexagonal-n1) and works with this same frontend.
 
 ---
 
@@ -44,7 +44,7 @@ A later version of the backend was [migrated to Hexagonal Architecture](https://
 ### 📊 Weather data
 - Temperature, humidity, wind, pressure and visibility
 - Hourly forecast, requesting 5 days
-- Search by city or coordinates
+- Search by city or by your location
 
 ### API endpoints
 
@@ -120,10 +120,8 @@ npx ng serve
 
 ### 🎯 Next features
 - [ ] **PWA**: convert into a Progressive Web App
-- [ ] **Geolocation**: automatic location detection
 - [ ] **Notifications**: weather alerts
 - [ ] **Themes**: dark/light mode
-- [ ] **Multiple cities**: support for more locations
 - [ ] **Charts**: weather data visualisation
 - [ ] **Cache**: for better performance
 
