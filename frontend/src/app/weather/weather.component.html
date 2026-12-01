@@ -162,9 +162,9 @@
               </div>
             </div>
 
-            <!-- Pronóstico por horas del día seleccionado (24 HORAS) -->
+            <!-- Pronóstico por horas del día seleccionado -->
             <div class="hourly-forecast">
-              <h6>🕐 Pronóstico por Horas (24h completas)</h6>
+              <h6>🕐 Pronóstico por Horas</h6>
               
               <!-- Estadísticas rápidas del día -->
               <div *ngIf="getDayStats()" class="day-quick-stats">
@@ -205,10 +205,10 @@
               <!-- Contador de horas actualizado -->
               <div class="hours-counter">
                 <small *ngIf="selectedDay === 0">
-                  📊 Mostrando {{ getFilteredHours().length }} horas desde ahora ({{ getCurrentHour() }})
+                  📊 Mostrando {{ getFilteredHours().length }} pronósticos desde ahora ({{ getCurrentHour() }})
                 </small>
                 <small *ngIf="selectedDay !== 0">
-                  📊 Mostrando {{ getFilteredHours().length }} horas completas del día
+                  📊 Mostrando {{ getFilteredHours().length }} pronósticos del día
                 </small>
               </div>
             </div>
